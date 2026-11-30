@@ -1,0 +1,1 @@
+/opt/riscv/bin/riscv32-unknown-elf-gcc -march=rv32i_zicsr -mabi=ilp32 -O2 -static -nostdlib -nostartfiles -ffreestanding -Wl,--no-warn-rwx-segments -fno-optimize-crc  -Tlink.ld -o runtime.elf crt0.S runtime.c runtime.c
