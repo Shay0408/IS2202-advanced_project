@@ -7,6 +7,7 @@ package riscv_lib;
   typedef logic [2:0]  Funct3;
   typedef logic [6:0]  Opcode;
   typedef logic [3:0]  ALUOp;      // {1'b0, funct3}, or a custom operation
+  typedef logic [1:0]  ThreadID;
 
   // RV32I opcodes (instr[6:0])
   localparam Opcode opLUI     = 7'b0110111;
@@ -66,18 +67,18 @@ package riscv_lib;
   // IF -> ID. The instruction itself arrives from the SRAM read port
   // (the SRAM output register is the IF/ID instruction register).
   typedef struct packed {
+    ThreadID id;
     Word  pc;
     logic valid;
   } FetchPacket;
 
   // ID -> EX
   typedef struct packed {
+    ThreadID id;
     logic  valid;      // 0 = bubble
     Word   pc;
     Word   rs1;        // register values as read in decode
     Word   rs2;
-    RegNr  rs1_nr;     // register numbers for forwarding, 0 = not used
-    RegNr  rs2_nr;
     Op1_t  op1_src;    // ALU operand selection
     Op2_t  op2_src;
     Word   imm;        // immediate (ALU operand or branch/jump offset)
@@ -92,6 +93,7 @@ package riscv_lib;
 
   // EX -> MEM
   typedef struct packed {
+    ThreadID id;
     Word   result;     // ALU result or memory address
     Word   data;       // store data
     Funct3 funct3;
@@ -103,6 +105,7 @@ package riscv_lib;
   // MEM -> WB. SRAM load data arrives from the SRAM read port in the WB
   // stage; external (Avalon) load data is already in 'data'.
   typedef struct packed {
+    ThreadID id;
     Word   result;     // ALU result or memory address
     Word   data;       // external load data
     logic  ext;        // 1 = load data is in 'data'
@@ -113,12 +116,14 @@ package riscv_lib;
 
   // WB -> register file (in ID)
   typedef struct packed {
+    ThreadID id;
     RegNr rd;
     Word  data;
   } RegWrite;
 
   // EX -> IF/ID: a taken branch or jump
   typedef struct packed {
+    ThreadID id;
     logic taken;
     Word  target;
   } Redirect;

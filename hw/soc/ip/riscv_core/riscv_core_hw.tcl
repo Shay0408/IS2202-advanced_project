@@ -36,7 +36,7 @@ set_module_property ELABORATION_CALLBACK elaborate
 #
 set hdl vhdl
 if {[info exists ::env(IS2202_HDL)]} { set hdl $::env(IS2202_HDL) }
-set units {riscv_lib fetch decode execute memory writeback hazard scratchpad riscv_top}
+set units {riscv_lib fetch decode execute memory writeback scratchpad riscv_top}
 if {$hdl eq "sv"} {
     set simfs SIM_VERILOG
     set dir ../../../rtl/systemverilog

@@ -96,6 +96,7 @@ module memory
     if (reset)
       wb <= NOP_Wb;
     else if (!wait_ext) begin
+      wb.id     <= mem.id;
       wb.result <= mem.result;
       wb.data   <= avm_readdata;
       wb.ext    <= ext_req;

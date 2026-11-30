@@ -1,5 +1,5 @@
 Timing Analyzer report for riscv_system_top
-Thu Nov  5 20:20:18 2026
+Mon Nov 30 18:01:45 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -95,15 +95,15 @@ on the Quartus Prime software download page.
 ; Number detected on machine ; 16          ;
 ; Maximum allowed            ; 8           ;
 ;                            ;             ;
-; Average used               ; 3.04        ;
+; Average used               ; 3.84        ;
 ; Maximum used               ; 8           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  31.8%      ;
-;     Processor 3            ;  29.8%      ;
-;     Processor 4            ;  29.2%      ;
-;     Processors 5-8         ;  28.3%      ;
+;     Processor 2            ;  44.3%      ;
+;     Processor 3            ;  42.4%      ;
+;     Processor 4            ;  40.2%      ;
+;     Processors 5-8         ;  39.2%      ;
 +----------------------------+-------------+
 
 
@@ -112,9 +112,9 @@ on the Quartus Prime software download page.
 +-----------------------------------------------------------------------------------+--------+--------------------------+
 ; SDC File Path                                                                     ; Status ; Read at                  ;
 +-----------------------------------------------------------------------------------+--------+--------------------------+
-; ../riscv_system/synthesis/submodules/altera_reset_controller.sdc                  ; OK     ; Thu Nov  5 20:20:13 2026 ;
-; ../riscv_system/synthesis/submodules/altera_avalon_st_handshake_clock_crosser.sdc ; OK     ; Thu Nov  5 20:20:13 2026 ;
-; constraints.sdc                                                                   ; OK     ; Thu Nov  5 20:20:13 2026 ;
+; ../riscv_system/synthesis/submodules/altera_reset_controller.sdc                  ; OK     ; Mon Nov 30 18:01:38 2026 ;
+; ../riscv_system/synthesis/submodules/altera_avalon_st_handshake_clock_crosser.sdc ; OK     ; Mon Nov 30 18:01:38 2026 ;
+; constraints.sdc                                                                   ; OK     ; Mon Nov 30 18:01:38 2026 ;
 +-----------------------------------------------------------------------------------+--------+--------------------------+
 
 
@@ -137,10 +137,10 @@ on the Quartus Prime software download page.
 +------------+-----------------+-----------------------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name                  ; Note ;
 +------------+-----------------+-----------------------------+------+
-; 62.9 MHz   ; 62.9 MHz        ; MAX10_CLK1_50               ;      ;
-; 84.12 MHz  ; 84.12 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
-; 126.07 MHz ; 126.07 MHz      ; altera_reserved_tck         ;      ;
-; 176.93 MHz ; 176.93 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
+; 68.4 MHz   ; 68.4 MHz        ; MAX10_CLK1_50               ;      ;
+; 69.31 MHz  ; 69.31 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
+; 145.31 MHz ; 145.31 MHz      ; altera_reserved_tck         ;      ;
+; 151.49 MHz ; 151.49 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
 +------------+-----------------+-----------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -150,11 +150,11 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 4.103  ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 21.445 ; 0.000         ;
-; clk_dram_ext                ; 26.913 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 34.348 ; 0.000         ;
-; altera_reserved_tck         ; 46.034 ; 0.000         ;
+; MAX10_CLK1_50               ; 5.381  ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 18.906 ; 0.000         ;
+; clk_dram_ext                ; 26.917 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 33.399 ; 0.000         ;
+; altera_reserved_tck         ; 46.559 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -163,10 +163,10 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; MAX10_CLK1_50               ; 0.303 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 0.324 ; 0.000         ;
-; altera_reserved_tck         ; 0.339 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 0.373 ; 0.000         ;
+; MAX10_CLK1_50               ; 0.269 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 0.330 ; 0.000         ;
+; altera_reserved_tck         ; 0.340 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 0.413 ; 0.000         ;
 ; clk_dram_ext                ; 2.942 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
@@ -176,9 +176,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 14.403 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 26.700 ; 0.000         ;
-; altera_reserved_tck         ; 48.248 ; 0.000         ;
+; MAX10_CLK1_50               ; 13.629 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 26.646 ; 0.000         ;
+; altera_reserved_tck         ; 48.047 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -187,9 +187,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; altera_reserved_tck         ; 0.929 ; 0.000         ;
-; MAX10_CLK1_50               ; 4.052 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 4.584 ; 0.000         ;
+; altera_reserved_tck         ; 1.156 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 4.628 ; 0.000         ;
+; MAX10_CLK1_50               ; 4.823 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
 
@@ -199,11 +199,11 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
 ; MAX10_CLK1_50               ; 9.499  ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 16.344 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 16.347 ; 0.000         ;
 ; u0|altpll_0|sd1|pll7|clk[1] ; 16.519 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 19.714 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 19.709 ; 0.000         ;
 ; clk_dram_ext                ; 25.333 ; 0.000         ;
-; altera_reserved_tck         ; 49.617 ; 0.000         ;
+; altera_reserved_tck         ; 49.625 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -216,7 +216,7 @@ Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Number of Synchronizer Chains Found: 47
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-Worst Case Available Settling Time: 32.380 ns
+Worst Case Available Settling Time: 32.584 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -230,10 +230,10 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +------------+-----------------+-----------------------------+------+
 ; Fmax       ; Restricted Fmax ; Clock Name                  ; Note ;
 +------------+-----------------+-----------------------------+------+
-; 68.06 MHz  ; 68.06 MHz       ; MAX10_CLK1_50               ;      ;
-; 89.77 MHz  ; 89.77 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
-; 135.65 MHz ; 135.65 MHz      ; altera_reserved_tck         ;      ;
-; 191.53 MHz ; 191.53 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
+; 73.14 MHz  ; 73.14 MHz       ; MAX10_CLK1_50               ;      ;
+; 75.17 MHz  ; 75.17 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
+; 160.46 MHz ; 160.46 MHz      ; altera_reserved_tck         ;      ;
+; 163.83 MHz ; 163.83 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
 +------------+-----------------+-----------------------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -243,11 +243,11 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 5.308  ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 22.194 ; 0.000         ;
+; MAX10_CLK1_50               ; 6.327  ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 20.030 ; 0.000         ;
 ; clk_dram_ext                ; 26.976 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 34.779 ; 0.000         ;
-; altera_reserved_tck         ; 46.314 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 33.896 ; 0.000         ;
+; altera_reserved_tck         ; 46.884 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -256,10 +256,10 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; u0|altpll_0|sd1|pll7|clk[0] ; 0.279 ; 0.000         ;
-; MAX10_CLK1_50               ; 0.288 ; 0.000         ;
+; MAX10_CLK1_50               ; 0.266 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 0.291 ; 0.000         ;
 ; altera_reserved_tck         ; 0.305 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 0.321 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 0.337 ; 0.000         ;
 ; clk_dram_ext                ; 2.834 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
@@ -269,9 +269,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 14.908 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 27.245 ; 0.000         ;
-; altera_reserved_tck         ; 48.411 ; 0.000         ;
+; MAX10_CLK1_50               ; 14.194 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 27.179 ; 0.000         ;
+; altera_reserved_tck         ; 48.222 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -280,9 +280,9 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; altera_reserved_tck         ; 0.848 ; 0.000         ;
-; MAX10_CLK1_50               ; 3.697 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 4.071 ; 0.000         ;
+; altera_reserved_tck         ; 1.053 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 4.113 ; 0.000         ;
+; MAX10_CLK1_50               ; 4.361 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
 
@@ -292,11 +292,11 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
 ; MAX10_CLK1_50               ; 9.512  ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 16.351 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 16.353 ; 0.000         ;
 ; u0|altpll_0|sd1|pll7|clk[1] ; 16.542 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 19.701 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 19.694 ; 0.000         ;
 ; clk_dram_ext                ; 25.333 ; 0.000         ;
-; altera_reserved_tck         ; 49.643 ; 0.000         ;
+; altera_reserved_tck         ; 49.649 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -309,7 +309,7 @@ Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Number of Synchronizer Chains Found: 47
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-Worst Case Available Settling Time: 33.024 ns
+Worst Case Available Settling Time: 33.173 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -323,11 +323,11 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 13.109 ; 0.000         ;
+; MAX10_CLK1_50               ; 13.317 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 26.680 ; 0.000         ;
 ; clk_dram_ext                ; 26.910 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 27.093 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 37.587 ; 0.000         ;
-; altera_reserved_tck         ; 48.560 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 37.127 ; 0.000         ;
+; altera_reserved_tck         ; 48.820 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -336,10 +336,10 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; MAX10_CLK1_50               ; 0.114 ; 0.000         ;
-; altera_reserved_tck         ; 0.147 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 0.156 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[2] ; 0.174 ; 0.000         ;
+; MAX10_CLK1_50               ; 0.101 ; 0.000         ;
+; altera_reserved_tck         ; 0.148 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 0.150 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 0.188 ; 0.000         ;
 ; clk_dram_ext                ; 2.525 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
@@ -349,9 +349,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 17.197 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 30.154 ; 0.000         ;
-; altera_reserved_tck         ; 49.442 ; 0.000         ;
+; MAX10_CLK1_50               ; 16.808 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 30.132 ; 0.000         ;
+; altera_reserved_tck         ; 49.357 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -360,9 +360,9 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +-----------------------------+-------+---------------+
 ; Clock                       ; Slack ; End Point TNS ;
 +-----------------------------+-------+---------------+
-; altera_reserved_tck         ; 0.416 ; 0.000         ;
-; MAX10_CLK1_50               ; 1.943 ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 2.219 ; 0.000         ;
+; altera_reserved_tck         ; 0.491 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 2.192 ; 0.000         ;
+; MAX10_CLK1_50               ; 2.285 ; 0.000         ;
 +-----------------------------+-------+---------------+
 
 
@@ -371,12 +371,12 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +-----------------------------+--------+---------------+
 ; Clock                       ; Slack  ; End Point TNS ;
 +-----------------------------+--------+---------------+
-; MAX10_CLK1_50               ; 9.266  ; 0.000         ;
-; u0|altpll_0|sd1|pll7|clk[0] ; 16.381 ; 0.000         ;
+; MAX10_CLK1_50               ; 9.265  ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 16.385 ; 0.000         ;
 ; u0|altpll_0|sd1|pll7|clk[1] ; 16.641 ; 0.000         ;
 ; u0|altpll_0|sd1|pll7|clk[2] ; 19.729 ; 0.000         ;
 ; clk_dram_ext                ; 25.333 ; 0.000         ;
-; altera_reserved_tck         ; 49.421 ; 0.000         ;
+; altera_reserved_tck         ; 49.425 ; 0.000         ;
 +-----------------------------+--------+---------------+
 
 
@@ -389,7 +389,7 @@ Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
 Number of Synchronizer Chains Found: 47
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-Worst Case Available Settling Time: 36.672 ns
+Worst Case Available Settling Time: 36.674 ns
 
 Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -403,13 +403,13 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 +------------------------------+--------+-------+----------+---------+---------------------+
 ; Clock                        ; Setup  ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +------------------------------+--------+-------+----------+---------+---------------------+
-; Worst-case Slack             ; 4.103  ; 0.114 ; 14.403   ; 0.416   ; 9.266               ;
-;  MAX10_CLK1_50               ; 4.103  ; 0.114 ; 14.403   ; 1.943   ; 9.266               ;
-;  altera_reserved_tck         ; 46.034 ; 0.147 ; 48.248   ; 0.416   ; 49.421              ;
+; Worst-case Slack             ; 5.381  ; 0.101 ; 13.629   ; 0.491   ; 9.265               ;
+;  MAX10_CLK1_50               ; 5.381  ; 0.101 ; 13.629   ; 2.285   ; 9.265               ;
+;  altera_reserved_tck         ; 46.559 ; 0.148 ; 48.047   ; 0.491   ; 49.425              ;
 ;  clk_dram_ext                ; 26.910 ; 2.525 ; N/A      ; N/A     ; 25.333              ;
-;  u0|altpll_0|sd1|pll7|clk[0] ; 21.445 ; 0.156 ; 26.700   ; 2.219   ; 16.344              ;
+;  u0|altpll_0|sd1|pll7|clk[0] ; 18.906 ; 0.150 ; 26.646   ; 2.192   ; 16.347              ;
 ;  u0|altpll_0|sd1|pll7|clk[1] ; N/A    ; N/A   ; N/A      ; N/A     ; 16.519              ;
-;  u0|altpll_0|sd1|pll7|clk[2] ; 34.348 ; 0.174 ; N/A      ; N/A     ; 19.701              ;
+;  u0|altpll_0|sd1|pll7|clk[2] ; 33.399 ; 0.188 ; N/A      ; N/A     ; 19.694              ;
 ; Design-wide TNS              ; 0.0    ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
 ;  MAX10_CLK1_50               ; 0.000  ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
 ;  altera_reserved_tck         ; 0.000  ; 0.000 ; 0.000    ; 0.000   ; 0.000               ;
@@ -1151,11 +1151,11 @@ Typical MTBF values are calculated based on the nominal silicon characteristics,
 ; MAX10_CLK1_50               ; altera_reserved_tck         ; false path ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; clk_dram_ext                ; 53         ; 0          ; 0        ; 0        ;
 ; altera_reserved_tck         ; MAX10_CLK1_50               ; false path ; false path ; 0        ; 0        ;
-; MAX10_CLK1_50               ; MAX10_CLK1_50               ; 7872623    ; 0          ; 0        ; 0        ;
+; MAX10_CLK1_50               ; MAX10_CLK1_50               ; 2430028    ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; MAX10_CLK1_50               ; 104        ; 0          ; 0        ; 0        ;
 ; clk_dram_ext                ; u0|altpll_0|sd1|pll7|clk[0] ; 16         ; 0          ; 0        ; 0        ;
 ; MAX10_CLK1_50               ; u0|altpll_0|sd1|pll7|clk[0] ; 183        ; 0          ; 0        ; 0        ;
-; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[0] ; 64141      ; 0          ; 0        ; 0        ;
+; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[0] ; 61273      ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[2] ; u0|altpll_0|sd1|pll7|clk[0] ; 8          ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[2] ; 8          ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[2] ; u0|altpll_0|sd1|pll7|clk[2] ; 707        ; 0          ; 0        ; 0        ;
@@ -1172,11 +1172,11 @@ Entries labeled "false path" only account for clock-to-clock false paths and not
 ; MAX10_CLK1_50               ; altera_reserved_tck         ; false path ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; clk_dram_ext                ; 53         ; 0          ; 0        ; 0        ;
 ; altera_reserved_tck         ; MAX10_CLK1_50               ; false path ; false path ; 0        ; 0        ;
-; MAX10_CLK1_50               ; MAX10_CLK1_50               ; 7872623    ; 0          ; 0        ; 0        ;
+; MAX10_CLK1_50               ; MAX10_CLK1_50               ; 2430028    ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; MAX10_CLK1_50               ; 104        ; 0          ; 0        ; 0        ;
 ; clk_dram_ext                ; u0|altpll_0|sd1|pll7|clk[0] ; 16         ; 0          ; 0        ; 0        ;
 ; MAX10_CLK1_50               ; u0|altpll_0|sd1|pll7|clk[0] ; 183        ; 0          ; 0        ; 0        ;
-; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[0] ; 64141      ; 0          ; 0        ; 0        ;
+; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[0] ; 61273      ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[2] ; u0|altpll_0|sd1|pll7|clk[0] ; 8          ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[0] ; u0|altpll_0|sd1|pll7|clk[2] ; 8          ; 0          ; 0        ; 0        ;
 ; u0|altpll_0|sd1|pll7|clk[2] ; u0|altpll_0|sd1|pll7|clk[2] ; 707        ; 0          ; 0        ; 0        ;
@@ -1458,7 +1458,7 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Thu Nov  5 20:20:12 2026
+    Info: Processing started: Mon Nov 30 18:01:37 2026
 Info: Command: quartus_sta riscv_system_top -c riscv_system_top
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
@@ -1502,12 +1502,12 @@ Info (332164): Evaluating HDL-embedded SDC commands
 Info (332104): Reading SDC File: '../riscv_system/synthesis/submodules/altera_reset_controller.sdc'
 Info (332104): Reading SDC File: '../riscv_system/synthesis/submodules/altera_avalon_st_handshake_clock_crosser.sdc'
 Info (332104): Reading SDC File: 'constraints.sdc'
-Warning (332174): Ignored filter at constraints.sdc(4): ADC_CLK_10 could not be matched with a port File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 4
-Warning (332049): Ignored create_clock at constraints.sdc(4): Argument <targets> is an empty collection File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 4
-    Info (332050): create_clock -period "10.0 MHz" [get_ports ADC_CLK_10] File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 4
-Warning (332174): Ignored filter at constraints.sdc(6): MAX10_CLK2_50 could not be matched with a port File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 6
-Warning (332049): Ignored create_clock at constraints.sdc(6): Argument <targets> is an empty collection File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 6
-    Info (332050): create_clock -period "50.0 MHz" [get_ports MAX10_CLK2_50] File: /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/constraints.sdc Line: 6
+Warning (332174): Ignored filter at constraints.sdc(4): ADC_CLK_10 could not be matched with a port File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 4
+Warning (332049): Ignored create_clock at constraints.sdc(4): Argument <targets> is an empty collection File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 4
+    Info (332050): create_clock -period "10.0 MHz" [get_ports ADC_CLK_10] File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 4
+Warning (332174): Ignored filter at constraints.sdc(6): MAX10_CLK2_50 could not be matched with a port File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 6
+Warning (332049): Ignored create_clock at constraints.sdc(6): Argument <targets> is an empty collection File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 6
+    Info (332050): create_clock -period "50.0 MHz" [get_ports MAX10_CLK2_50] File: /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/constraints.sdc Line: 6
 Info (332110): Deriving PLL clocks
     Info (332110): create_generated_clock -source {u0|altpll_0|sd1|pll7|inclk[0]} -divide_by 5 -multiply_by 3 -duty_cycle 50.00 -name {u0|altpll_0|sd1|pll7|clk[0]} {u0|altpll_0|sd1|pll7|clk[0]}
     Info (332110): create_generated_clock -source {u0|altpll_0|sd1|pll7|inclk[0]} -divide_by 5 -multiply_by 3 -phase -33.00 -duty_cycle 50.00 -name {u0|altpll_0|sd1|pll7|clk[1]} {u0|altpll_0|sd1|pll7|clk[1]}
@@ -1519,43 +1519,43 @@ Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Tim
 Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1200mV 85C Model
 Info: Can't run Report Timing Closure Recommendations. The current device family is not supported.
-Info (332146): Worst-case setup slack is 4.103
+Info (332146): Worst-case setup slack is 5.381
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     4.103               0.000 MAX10_CLK1_50 
-    Info (332119):    21.445               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):    26.913               0.000 clk_dram_ext 
-    Info (332119):    34.348               0.000 u0|altpll_0|sd1|pll7|clk[2] 
-    Info (332119):    46.034               0.000 altera_reserved_tck 
-Info (332146): Worst-case hold slack is 0.303
+    Info (332119):     5.381               0.000 MAX10_CLK1_50 
+    Info (332119):    18.906               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    26.917               0.000 clk_dram_ext 
+    Info (332119):    33.399               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):    46.559               0.000 altera_reserved_tck 
+Info (332146): Worst-case hold slack is 0.269
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.303               0.000 MAX10_CLK1_50 
-    Info (332119):     0.324               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):     0.339               0.000 altera_reserved_tck 
-    Info (332119):     0.373               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):     0.269               0.000 MAX10_CLK1_50 
+    Info (332119):     0.330               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     0.340               0.000 altera_reserved_tck 
+    Info (332119):     0.413               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):     2.942               0.000 clk_dram_ext 
-Info (332146): Worst-case recovery slack is 14.403
+Info (332146): Worst-case recovery slack is 13.629
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    14.403               0.000 MAX10_CLK1_50 
-    Info (332119):    26.700               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):    48.248               0.000 altera_reserved_tck 
-Info (332146): Worst-case removal slack is 0.929
+    Info (332119):    13.629               0.000 MAX10_CLK1_50 
+    Info (332119):    26.646               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    48.047               0.000 altera_reserved_tck 
+Info (332146): Worst-case removal slack is 1.156
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.929               0.000 altera_reserved_tck 
-    Info (332119):     4.052               0.000 MAX10_CLK1_50 
-    Info (332119):     4.584               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     1.156               0.000 altera_reserved_tck 
+    Info (332119):     4.628               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     4.823               0.000 MAX10_CLK1_50 
 Info (332146): Worst-case minimum pulse width slack is 9.499
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
     Info (332119):     9.499               0.000 MAX10_CLK1_50 
-    Info (332119):    16.344               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    16.347               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):    16.519               0.000 u0|altpll_0|sd1|pll7|clk[1] 
-    Info (332119):    19.714               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):    19.709               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):    25.333               0.000 clk_dram_ext 
-    Info (332119):    49.617               0.000 altera_reserved_tck 
+    Info (332119):    49.625               0.000 altera_reserved_tck 
 Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -1563,7 +1563,7 @@ Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 47
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-    Info (332114): Worst Case Available Settling Time: 32.380 ns
+    Info (332114): Worst Case Available Settling Time: 32.584 ns
     Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -1575,43 +1575,43 @@ Info (334004): Delay annotation completed successfully
 Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
     Info (332098): Cell: altera_internal_jtag  from: tck  to: tckutap
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
-Info (332146): Worst-case setup slack is 5.308
+Info (332146): Worst-case setup slack is 6.327
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     5.308               0.000 MAX10_CLK1_50 
-    Info (332119):    22.194               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     6.327               0.000 MAX10_CLK1_50 
+    Info (332119):    20.030               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):    26.976               0.000 clk_dram_ext 
-    Info (332119):    34.779               0.000 u0|altpll_0|sd1|pll7|clk[2] 
-    Info (332119):    46.314               0.000 altera_reserved_tck 
-Info (332146): Worst-case hold slack is 0.279
+    Info (332119):    33.896               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):    46.884               0.000 altera_reserved_tck 
+Info (332146): Worst-case hold slack is 0.266
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.279               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):     0.288               0.000 MAX10_CLK1_50 
+    Info (332119):     0.266               0.000 MAX10_CLK1_50 
+    Info (332119):     0.291               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):     0.305               0.000 altera_reserved_tck 
-    Info (332119):     0.321               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):     0.337               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):     2.834               0.000 clk_dram_ext 
-Info (332146): Worst-case recovery slack is 14.908
+Info (332146): Worst-case recovery slack is 14.194
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    14.908               0.000 MAX10_CLK1_50 
-    Info (332119):    27.245               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):    48.411               0.000 altera_reserved_tck 
-Info (332146): Worst-case removal slack is 0.848
+    Info (332119):    14.194               0.000 MAX10_CLK1_50 
+    Info (332119):    27.179               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    48.222               0.000 altera_reserved_tck 
+Info (332146): Worst-case removal slack is 1.053
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.848               0.000 altera_reserved_tck 
-    Info (332119):     3.697               0.000 MAX10_CLK1_50 
-    Info (332119):     4.071               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     1.053               0.000 altera_reserved_tck 
+    Info (332119):     4.113               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     4.361               0.000 MAX10_CLK1_50 
 Info (332146): Worst-case minimum pulse width slack is 9.512
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
     Info (332119):     9.512               0.000 MAX10_CLK1_50 
-    Info (332119):    16.351               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    16.353               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):    16.542               0.000 u0|altpll_0|sd1|pll7|clk[1] 
-    Info (332119):    19.701               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):    19.694               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):    25.333               0.000 clk_dram_ext 
-    Info (332119):    49.643               0.000 altera_reserved_tck 
+    Info (332119):    49.649               0.000 altera_reserved_tck 
 Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -1619,7 +1619,7 @@ Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 47
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-    Info (332114): Worst Case Available Settling Time: 33.024 ns
+    Info (332114): Worst Case Available Settling Time: 33.173 ns
     Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -1629,43 +1629,43 @@ Info: Analyzing Fast 1200mV 0C Model
 Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
     Info (332098): Cell: altera_internal_jtag  from: tck  to: tckutap
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
-Info (332146): Worst-case setup slack is 13.109
+Info (332146): Worst-case setup slack is 13.317
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    13.109               0.000 MAX10_CLK1_50 
+    Info (332119):    13.317               0.000 MAX10_CLK1_50 
+    Info (332119):    26.680               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):    26.910               0.000 clk_dram_ext 
-    Info (332119):    27.093               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):    37.587               0.000 u0|altpll_0|sd1|pll7|clk[2] 
-    Info (332119):    48.560               0.000 altera_reserved_tck 
-Info (332146): Worst-case hold slack is 0.114
+    Info (332119):    37.127               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):    48.820               0.000 altera_reserved_tck 
+Info (332146): Worst-case hold slack is 0.101
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.114               0.000 MAX10_CLK1_50 
-    Info (332119):     0.147               0.000 altera_reserved_tck 
-    Info (332119):     0.156               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):     0.174               0.000 u0|altpll_0|sd1|pll7|clk[2] 
+    Info (332119):     0.101               0.000 MAX10_CLK1_50 
+    Info (332119):     0.148               0.000 altera_reserved_tck 
+    Info (332119):     0.150               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     0.188               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):     2.525               0.000 clk_dram_ext 
-Info (332146): Worst-case recovery slack is 17.197
+Info (332146): Worst-case recovery slack is 16.808
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    17.197               0.000 MAX10_CLK1_50 
-    Info (332119):    30.154               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-    Info (332119):    49.442               0.000 altera_reserved_tck 
-Info (332146): Worst-case removal slack is 0.416
+    Info (332119):    16.808               0.000 MAX10_CLK1_50 
+    Info (332119):    30.132               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):    49.357               0.000 altera_reserved_tck 
+Info (332146): Worst-case removal slack is 0.491
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.416               0.000 altera_reserved_tck 
-    Info (332119):     1.943               0.000 MAX10_CLK1_50 
-    Info (332119):     2.219               0.000 u0|altpll_0|sd1|pll7|clk[0] 
-Info (332146): Worst-case minimum pulse width slack is 9.266
+    Info (332119):     0.491               0.000 altera_reserved_tck 
+    Info (332119):     2.192               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     2.285               0.000 MAX10_CLK1_50 
+Info (332146): Worst-case minimum pulse width slack is 9.265
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     9.266               0.000 MAX10_CLK1_50 
-    Info (332119):    16.381               0.000 u0|altpll_0|sd1|pll7|clk[0] 
+    Info (332119):     9.265               0.000 MAX10_CLK1_50 
+    Info (332119):    16.385               0.000 u0|altpll_0|sd1|pll7|clk[0] 
     Info (332119):    16.641               0.000 u0|altpll_0|sd1|pll7|clk[1] 
     Info (332119):    19.729               0.000 u0|altpll_0|sd1|pll7|clk[2] 
     Info (332119):    25.333               0.000 clk_dram_ext 
-    Info (332119):    49.421               0.000 altera_reserved_tck 
+    Info (332119):    49.425               0.000 altera_reserved_tck 
 Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
     Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
@@ -1673,7 +1673,7 @@ Info (332114): Report Metastability: Found 47 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 47
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.319
-    Info (332114): Worst Case Available Settling Time: 36.672 ns
+    Info (332114): Worst Case Available Settling Time: 36.674 ns
     Info (332114): 
     Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
     Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 1.8
@@ -1682,9 +1682,9 @@ Info (332114): Report Metastability: Found 47 synchronizer chains.
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 5 warnings
-    Info: Peak virtual memory: 663 megabytes
-    Info: Processing ended: Thu Nov  5 20:20:18 2026
-    Info: Elapsed time: 00:00:06
-    Info: Total CPU time (on all processors): 00:00:14
+    Info: Peak virtual memory: 729 megabytes
+    Info: Processing ended: Mon Nov 30 18:01:45 2026
+    Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:29
 
 

@@ -44,14 +44,7 @@ module riscv_top
   RegWrite        regwrite;
   Redirect        redirect;
 
-  // Hazard unit
-  RegNr     id_rs1;
-  RegNr     id_rs2;
-  logic     stall;             // load-use
-  Forward_t fwd_rs1;
-  Forward_t fwd_rs2;
   logic     hold;              // external memory access in progress
-  logic     fe_stall;          // fetch holds for either reason
 
   // SRAM ports
   Word        pc;
@@ -73,25 +66,22 @@ module riscv_top
   // synthesis translate_on
 
   assign rst      = reset | soft_reset;
-  assign fe_stall = stall | hold;
 
   fetch #(.BaseAddress(BaseAddress)) IF0
-    (.clk(clk), .reset(rst), .run(run), .stall(fe_stall), .redirect(redirect),
+    (.clk(clk), .reset(rst), .run(run), .hold(hold), .redirect(redirect),
      .pc(pc), .fetched(fetched));
 
   decode ID0
-    (.clk(clk), .reset(rst), .fetched(fetched), .instr(instr), .flush(redirect.taken),
-     .stall(stall), .hold(hold), .regwrite(regwrite), .decoded(decoded),
-     .id_rs1(id_rs1), .id_rs2(id_rs2));
+    (.clk(clk), .reset(rst), .fetched(fetched), .instr(instr),
+     .hold(hold), .regwrite(regwrite), .decoded(decoded));
 
   execute EX0
-    (.clk(clk), .reset(rst), .decoded(decoded), .regwrite(regwrite),
-     .fwd_rs1(fwd_rs1), .fwd_rs2(fwd_rs2), .hold(hold),
-     .mem(exec_to_mem), .redirect(redirect), .halt(halt));
+    (.clk(clk), .reset(rst), .decoded(decoded),
+     .hold(hold), .mem(exec_to_mem), .redirect(redirect), .halt(halt));
 
-  hazard HAZ0
-    (.id_rs1(id_rs1), .id_rs2(id_rs2), .ex(decoded), .mem(exec_to_mem), .wb(regwrite),
-     .stall(stall), .fwd_rs1(fwd_rs1), .fwd_rs2(fwd_rs2));
+  // hazard HAZ0
+  //   (.id_rs1(id_rs1), .id_rs2(id_rs2), .ex(decoded), .mem(exec_to_mem), .wb(regwrite),
+  //    .stall(stall), .fwd_rs1(fwd_rs1), .fwd_rs2(fwd_rs2));
 
   memory MEM0
     (.clk(clk), .reset(rst), .mem(exec_to_mem), .wb(mem_to_wb), .hold(hold),

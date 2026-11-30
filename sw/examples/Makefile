@@ -34,3 +34,6 @@ disasm: $(P).elf
 clean:
 	rm -f *.elf *.bin link.ld
 .PHONY: all run disasm clean
+
+runn:
+	LD_LIBRARY_PATH=$(TOOLS) $(TOOLS)/is2202-run $(P).bin --verify $(ARGS)

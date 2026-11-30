@@ -49,6 +49,7 @@ module writeback
   end
 
   always_comb begin
+    regwrite.id   = wb.id;
     regwrite.rd   = wb.rd;
     // TODO (Assignment 1.6): a load writes the extended load data, every
     // other instruction its ALU result.

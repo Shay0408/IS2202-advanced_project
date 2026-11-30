@@ -1,5 +1,5 @@
 Assembler report for riscv_system_top
-Thu Nov  5 20:20:12 2026
+Mon Nov 30 18:01:36 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -39,7 +39,7 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Thu Nov  5 20:20:12 2026 ;
+; Assembler Status      ; Successful - Mon Nov 30 18:01:36 2026 ;
 ; Revision Name         ; riscv_system_top                      ;
 ; Top-level Entity Name ; riscv_system_top                      ;
 ; Family                ; MAX 10                                ;
@@ -64,13 +64,13 @@ on the Quartus Prime software download page.
 +--------+------------------------+--------------+
 
 
-+-------------------------------------------------------------------------------------+
-; Assembler Generated Files                                                           ;
-+-------------------------------------------------------------------------------------+
-; File Name                                                                           ;
-+-------------------------------------------------------------------------------------+
-; /home/shay/kth/courses/IS2202/lab1/hw/soc/quartus/output_files/riscv_system_top.sof ;
-+-------------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------+
+; Assembler Generated Files                                                               ;
++-----------------------------------------------------------------------------------------+
+; File Name                                                                               ;
++-----------------------------------------------------------------------------------------+
+; /home/shay/kth/courses/IS2202/adv/advp/hw/soc/quartus/output_files/riscv_system_top.sof ;
++-----------------------------------------------------------------------------------------+
 
 
 +------------------------------------------------+
@@ -78,8 +78,8 @@ on the Quartus Prime software download page.
 +----------------+-------------------------------+
 ; Option         ; Setting                       ;
 +----------------+-------------------------------+
-; JTAG usercode  ; 0x00774432                    ;
-; Checksum       ; 0x00774432                    ;
+; JTAG usercode  ; 0x00B9CD6C                    ;
+; Checksum       ; 0x00B9CD6C                    ;
 +----------------+-------------------------------+
 
 
@@ -89,14 +89,14 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Thu Nov  5 20:20:09 2026
+    Info: Processing started: Mon Nov 30 18:01:33 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off riscv_system_top -c riscv_system_top
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 399 megabytes
-    Info: Processing ended: Thu Nov  5 20:20:12 2026
+    Info: Peak virtual memory: 415 megabytes
+    Info: Processing ended: Mon Nov 30 18:01:36 2026
     Info: Elapsed time: 00:00:03
     Info: Total CPU time (on all processors): 00:00:03
 

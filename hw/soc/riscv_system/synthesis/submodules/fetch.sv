@@ -10,44 +10,44 @@ module fetch
    ( input  logic       clk,
      input  logic       reset,
      input  logic       run,
-     input  logic       stall,                // pipeline holds (hazard or memory wait)
+     input  logic       hold,                // pipeline holds (hazard or memory wait)
      input  Redirect    redirect,
      output Word        pc,                   // fetch address to the SRAM
      output FetchPacket fetched );
 
-  Word  ProgramCounter = Word'(BaseAddress);
-  logic issue;
+  Word ProgramCounter [0:3];
 
-  // TODO (Assignment 1.3): present the program counter on the instruction
-  // port of the scratchpad.
-  assign pc = ProgramCounter;
+  initial begin
+      for (int i = 0; i < 4; i++) begin
+          ProgramCounter[i] = Word'(BaseAddress);
+      end
+  end
 
-  // TODO (Assignment 1.3): a fetch is issued when the core runs, the
-  // pipeline is not held and the execute stage is not redirecting us (the
-  // current PC is then wrong).
-  assign issue = ~redirect.taken;
-  // assign issue = run & ~stall & ~redirect.taken;
+  ThreadID thread;
+  initial thread = 2'b00;
 
-  always_ff @(posedge clk) begin
-    // TODO (Assignment 1.3): on reset load BaseAddress into the program
-    // counter and mark the packet invalid. Otherwise, unless the pipeline
-    // stalls, emit the FetchPacket (the PC and valid = issue) and update
-    // the program counter: the redirect target when a redirect arrives,
-    // else + 4 when a fetch was issued.
-    fetched.valid <= 1'b0;
+  //Select different pc for different threads.
+  assign pc = ProgramCounter[thread];
+
+  always @(posedge clk) begin
     if (reset) begin
-      ProgramCounter <= Word'(BaseAddress);
-      fetched.pc <= ProgramCounter;
+      for (int i = 0; i < 4; i++) begin
+          ProgramCounter[i] <= Word'(BaseAddress);
+      end
+      thread <= 2'b00;
+      fetched.id <= 2'b00;
+      fetched.pc <= Word'(BaseAddress);
       fetched.valid <= 1'b0;
     end
     else begin
-      if(~stall & run) begin
-        ProgramCounter <= redirect.taken ? redirect.target : ProgramCounter + 4;
-	      fetched.pc <= ProgramCounter;
-	      fetched.valid <= issue;
-      end
-      if(stall) begin
-        fetched.valid <= 1'b1;
+      if(~hold & run) begin
+        fetched.id <= thread;
+        thread <= thread + 1;
+        ProgramCounter[thread] <= ProgramCounter[thread] + 4;
+        if(redirect.taken) 
+          ProgramCounter[redirect.id] <= redirect.target;
+	      fetched.pc <= ProgramCounter[thread];
+	      fetched.valid <= 1'b1;
       end
     end
 

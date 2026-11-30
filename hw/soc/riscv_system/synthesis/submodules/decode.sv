@@ -21,19 +21,16 @@ module decode
      input  logic       reset,
      input  FetchPacket fetched,
      input  Word        instr,
-     input  logic       flush,
-     input  logic       stall,       // load-use: hold IF/ID, bubble into EX
      input  logic       hold,        // memory wait: hold everything
      input  RegWrite    regwrite,
-     output ExecPacket  decoded,
-     output RegNr       id_rs1,      // registers read by this instruction
-     output RegNr       id_rs2 );    // (0 = not used)
+     output ExecPacket  decoded );    // (0 = not used)
 
-  Word RegisterFile [0:31];
-  initial for (int i = 0; i < 32; i++) RegisterFile[i] = '0;
+  Word RegisterFile [0:3] [0:31];
+  initial for (int i = 0; i < 4; i++) 
+            for (int j = 0; j < 32; j ++) 
+              RegisterFile[i][j] = '0;
 
   // The SRAM output register (instr) cannot be held, so the instruction is
-  // saved here during a stall cycle.
   Word  instr_hold;
   logic held = 1'b0;
   Word  cur;                         // instruction being decoded
@@ -45,7 +42,6 @@ module decode
 
   Word       imm_i, imm_s, imm_b, imm_u, imm_j;
   Word       rs1_val, rs2_val;
-  logic      uses_rs1, uses_rs2;
   ExecPacket ex;                     // = decoded
 
   // Performance counters (CSRs 0xC00/0xC80 cycle, 0xC02/0xC82 instret)
@@ -77,8 +73,8 @@ module decode
   //---------------------------- Register file read --------------------------
   // TODO (Assignment 1.4): x0 must always read as zero, and a value being
   // written back in this cycle (regwrite) must be read through.
-  assign rs1_val = (regwrite.rd == rs1 && rs1 != 'b0) ? regwrite.data : RegisterFile[rs1];
-  assign rs2_val = (regwrite.rd == rs2 && rs2 != 'b0) ? regwrite.data : RegisterFile[rs2];
+  assign rs1_val = RegisterFile[fetched.id][rs1];
+  assign rs2_val = RegisterFile[fetched.id][rs2];
 
   //---------------------------- Counter selected by a CSR read -------------
   assign csr_sel = {csr[7], csr[1]};
@@ -91,19 +87,10 @@ module decode
     endcase
   end
 
-  //---------------------------- Registers read (to the hazard unit) ---------
-  // TODO (Assignment 4.1): the custom-0 instruction reads rs1 and rs2 too
-  assign uses_rs1 = (opc == opJALR || opc == opBRANCH || opc == opLOAD ||
-                     opc == opSTORE || opc == opIMM || opc == opREG || opc == opCUSTOM0);
-  assign uses_rs2 = (opc == opBRANCH || opc == opSTORE || opc == opREG || opc == opCUSTOM0);
-
-  assign id_rs1 = (fetched.valid && uses_rs1) ? rs1 : '0;
-  assign id_rs2 = (fetched.valid && uses_rs2) ? rs2 : '0;
-
   //---------------------------- Register file write (from the writeback stage)
   always @(posedge clk)
     if (regwrite.rd != 0)
-      RegisterFile[regwrite.rd] <= regwrite.data;
+      RegisterFile[regwrite.id][regwrite.rd] <= regwrite.data;
 
   //---------------------------- Decode --------------------------------------
   always_ff @(posedge clk) begin
@@ -113,27 +100,25 @@ module decode
     if (ex.valid && !hold)
       instret_cnt <= instret_cnt + 1;
 
-    // Keep the instruction while stalled
-    held       <= (stall | hold) & ~reset;
+    held       <= hold & ~reset;
     instr_hold <= cur;
 
     if (reset)
       ex <= NOP_Exec;
     else if (hold)
       ;                                // ID/EX register holds
-    // TODO (Assignment 1.4): an invalid instruction, a flush or a stall
+    // TODO (Assignment 1.4): an invalid instruction
     // must send a bubble (NOP_Exec) into the execute stage.
-    else if (stall | flush | ~fetched.valid)
+    else if (~fetched.valid)
       ex <= NOP_Exec;
     else begin
       ex        <= NOP_Exec;
+      ex.id     <= fetched.id;
       ex.valid  <= 1'b1;
       ex.pc     <= fetched.pc;
       ex.rs1    <= rs1_val;
       ex.rs2    <= rs2_val;
       ex.funct3 <= funct3;
-      if (uses_rs1) ex.rs1_nr <= rs1;
-      if (uses_rs2) ex.rs2_nr <= rs2;
 
       case (opc)
         opLUI: begin                   // rd = imm
@@ -229,6 +214,12 @@ module decode
             ex.imm     <= csr_value;
             ex.rd      <= rd;
           end                          // ECALL and other CSR instructions: nop
+          else if (funct3 == 3'b010 && rs1 == 0 && csr[11:0] == 12'hF14) begin
+            ex.op1_src <= OP1_ZERO;    // (csrrs rd, csr, x0):
+            ex.op2_src <= OP2_IMM;     // rd = 0 + counter
+            ex.imm     <= fetched.id;   //!!!!Check the bit width. 
+            ex.rd      <= rd;
+          end 
         end
 
         opFENCE: begin

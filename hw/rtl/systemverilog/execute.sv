@@ -9,9 +9,6 @@ module execute
    ( input  logic      clk,
      input  logic      reset,
      input  ExecPacket decoded,
-     input  RegWrite   regwrite,     // MEM/WB result, for forwarding
-     input  Forward_t  fwd_rs1,
-     input  Forward_t  fwd_rs2,
      input  logic      hold,         // memory wait: hold everything
      output MemPacket  mem,
      output Redirect   redirect,
@@ -27,18 +24,9 @@ module execute
 
   assign mem = exmem;
 
-  //---------------------------- Forwarding ----------------------------------
   always_comb begin
-    case (fwd_rs1)
-      FWD_MEM: rs1 = exmem.result;
-      FWD_WB:  rs1 = regwrite.data;
-      default: rs1 = decoded.rs1;
-    endcase
-    case (fwd_rs2)
-      FWD_MEM: rs2 = exmem.result;
-      FWD_WB:  rs2 = regwrite.data;
-      default: rs2 = decoded.rs2;
-    endcase
+    rs1 = decoded.rs1;
+    rs2 = decoded.rs2;
     case (decoded.op1_src)
       OP1_RS1: A = rs1;
       OP1_PC:  A = decoded.pc;
@@ -97,6 +85,7 @@ module execute
                  (decoded.jump == J_NONE)   ? 1'b0 : 1'b1;
 
   always_comb begin
+    redirect.id = decoded.id;
     redirect.target = (decoded.jump == J_JALR) ? (base + decoded.imm) & 32'hFFFFFFFE
                                                :  base + decoded.imm;
     // Resolved only once the pipeline moves again
@@ -110,6 +99,7 @@ module execute
     if (reset)
       exmem <= NOP_Mem;
     else if (!hold) begin
+      exmem.id <= decoded.id;
       exmem.result <= alu_res;
       exmem.data   <= rs2;
       exmem.funct3 <= decoded.funct3;
